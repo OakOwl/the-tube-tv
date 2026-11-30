@@ -2575,7 +2575,7 @@
             { id: 20, ch: '20', time: '3:30 PM', name: 'Keeping Up Appearances', emoji: '🫅', cat: 'british', year: '1990', badges: ['PLAYLIST', 'BBC', 'COMEDY'], desc: 'Hyacinth Bucket (pronounced Bouquet!)', tickers: ['The Lady of the House speaking'], archiveId: 'keeping-up-appearances_202402', playlist: true },
             { id: 21, ch: '21', time: '4:00 PM', name: 'Vicar of Dibley', emoji: '⛪', cat: 'british', year: '1994', badges: ['PLAYLIST', 'BBC', 'COMEDY'], desc: 'Dawn French as the hilarious Rev. Geraldine.', tickers: ['No no no yes'], archiveId: 'vo-d-s-01-e-04-the-window-and-the-weather.avi', playlist: true },
             { id: 22, ch: '22', time: '4:30 PM', name: 'Robot Wars', emoji: '🤖', cat: 'scifi', year: '1998', badges: ['PLAYLIST', 'BBC', 'CLASSIC'], desc: 'Metal mayhem with house robots!', tickers: ['3…2…1… Activate!'], archiveId: 'robot-wars-1998-2018', playlist: true },
-            { id: 23, ch: '23', time: '5:00 PM', name: 'Goosebumps', emoji: '👻', cat: 'horror', year: '1995', badges: ['PLAYLIST', 'RL STINE'], desc: 'Scary stories for kids.', tickers: ['Reader beware… you’re in for a scare'], archiveId: 'goosebumps-s01', playlist: true },
+            { id: 23, ch: '23', time: '5:00 PM', name: 'Galactik Football', emoji: '⚽', cat: 'animation', year: '2006', badges: ['PLAYLIST', '3 SERIES'], desc: 'The Snow Kids of Akillian take on the galaxy in the Galactik Football Cup.', tickers: ['Smell the Flux… the Snow Kids are back!'], archiveId: 'galactik-football-s-02-e-44-warren-steps-in_202205', playlist: true },
             { id: 24, ch: '24', time: '5:30 PM', name: 'Benny Hill Show', emoji: '🏃', cat: 'classic', year: '1969', badges: ['PLAYLIST', 'COMEDY'], desc: 'Chase sequences, double entendres and Yakety Sax.', tickers: ['Yakety Sax'], archiveId: 'benny-hill-series', playlist: true },
             { id: 25, ch: '25', time: '6:00 PM', name: 'Knight Rider', emoji: '🚗', cat: 'classic', year: '1982', badges: ['PLAYLIST', '80S GOLD', 'ACTION'], desc: 'Michael Knight and the intelligent supercar KITT fight crime across America.', tickers: ['A man that does not exist', 'KITT: I am not a car, Michael', 'Turbo Boost!', 'Knight Industries Two Thousand'], archiveId: 'knight-rider-s-04-e-01-e-02-knight-of-the-juggernaut_202605', playlist: true },
             { id: 26, ch: '26', time: '6:30 PM', name: 'Scooby Doo', emoji: '🐕', cat: 'animation', year: '1969', badges: ['PLAYLIST', 'CLASSIC'], desc: 'Those meddling kids and their talking dog.', tickers: ['Scooby-Dooby-Doo!'], archiveId: '20240727_20240727_0523', playlist: true },
@@ -2929,7 +2929,7 @@
         // on a ~600px TV screen (>=~400p, or >=350kbps when the height is unknown). Heavier/lighter versions are
         // kept as alternatives so playback can step down if the connection stalls.
         function parseLen(v) { if (v == null) return 0; if (typeof v === 'number') return v; v = String(v); if (v.includes(':')) return v.split(':').reduce((t, x) => t * 60 + parseFloat(x || 0), 0); return parseFloat(v) || 0; }
-        const NAT_SORT = new Set(['UFO.complete', 'banacek-complete-series-1972', 'planet-of-the-apes-complete-series-1974', 'arthur-of-the-britons-complete-series-1972', 'thriller-s-01-e-010-spell-of-evil']);
+        const NAT_SORT = new Set(['galactik-football-s-02-e-44-warren-steps-in_202205', 'UFO.complete', 'banacek-complete-series-1972', 'planet-of-the-apes-complete-series-1974', 'arthur-of-the-britons-complete-series-1972', 'thriller-s-01-e-010-spell-of-evil']);
         function filterFiles(rawFiles) {
             const groups = new Map();
             rawFiles.forEach(f => {
@@ -3538,6 +3538,7 @@
         }
 
         // personal progress: only for shows you pick yourself, never for the live/airing schedule
+        try { if (!localStorage.getItem('thetube.mig.ch23')) { localStorage.removeItem('thetube_resume_23'); localStorage.setItem('thetube.mig.ch23', '1'); } } catch (e) { }   // ch 23 was Goosebumps
         function saveResumePosition(showId, ep, t) { try { localStorage.setItem(`thetube_resume_${showId}`, JSON.stringify({ episode: ep, timestamp: Math.max(0, Math.floor(t || 0)), at: Date.now() })); } catch (e) { } }
         function clearResumePosition(showId) { localStorage.removeItem(`thetube_resume_${showId}`); }
         function getResumePosition(showId) { const saved = localStorage.getItem(`thetube_resume_${showId}`); if (saved) try { return JSON.parse(saved); } catch (e) { return null; } return null; }
