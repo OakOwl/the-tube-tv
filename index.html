@@ -2869,8 +2869,9 @@
                     sndClick();
                     if (liveMode) stopLiveMode();
                     stopCommercial();
-                    if (tvOn) autoLiveNow(s.id, true, false);
-                    else powerOn(() => autoLiveNow(s.id, true, false));
+                    // a guide click means "play this show" (its own episode / resume point), not "join the live schedule"
+                    if (tvOn) playShowFromCatalogue(s.id);
+                    else powerOn(() => playShowFromCatalogue(s.id));
                 });
                 el.appendChild(card);
             });
