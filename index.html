@@ -598,7 +598,7 @@
             position: relative; background: #000; border-bottom: 1px solid #3a2800;
             margin: -14px calc(-1 * clamp(14px,2vw,32px)) 6px; padding: 9px 56px; text-align: center
         }
-        .signup-strip.hide { display: none }
+        .signup-strip.hide, .signup-strip { display: none !important }
         .strip-form { display: flex; align-items: center; justify-content: center; gap: 8px 12px; flex-wrap: wrap }
         .strip-text { font-family: 'VT323',monospace; font-size: var(--fs-lg); font-weight: 700; color: #fff; letter-spacing: .06em }
         .strip-input {
@@ -2444,7 +2444,6 @@
                 <div class="help-section">
                     <div class="help-section-title">🎛 Top Bar</div>
                     <div class="help-row"><span class="help-key">DONATE</span><span class="help-desc">Support the project via Buy Me a Coffee.</span></div>
-                    <div class="help-row"><span class="help-key">📬 UPDATES</span><span class="help-desc">Use the bar at the top of the page to hear when new shows are added. Hid it? <a href="#" id="signupShow">Bring the bar back</a>.</span></div>
                     <div class="help-row"><span class="help-key">SURPRISE ME</span><span class="help-desc">Jumps to a random show and episode — perfect for discovering something new.</span></div>
                     <div class="help-row"><span class="help-key">LIVE MODE</span><span class="help-desc">Turns The Tube into a real "live channel" — the schedule decides what's on, just like real TV.</span></div>
                     <div class="help-row"><span class="help-key">CATALOGUE</span><span class="help-desc">Browse every show in the archive, filter by category, and tune in directly.</span></div>
@@ -3780,7 +3779,7 @@
         // ===== EMAIL SIGNUP =====
         // The strip at the top of the page posts to this newsletter form.
         // It stays hidden if SIGNUP_ACTION_URL is empty.
-        const SIGNUP_ACTION_URL = 'https://app.kit.com/forms/10031223/subscriptions';   // the form's action="..." URL
+        const SIGNUP_ACTION_URL = '';   // newsletter strip retired: accounts (Supabase) are the only sign-up now   // the form's action="..." URL
         const SIGNUP_EMAIL_FIELD = 'email_address';   // the email input's name="..."
         const SIGNUP_HIDE_DAYS = 15;                  // how long the ✕ keeps the strip away
 
@@ -3791,7 +3790,7 @@
         function hideSignupFor(days) { try { localStorage.setItem('thetube_signup_hidden_until', String(Date.now() + days * 86400000)); } catch (e) {} }
         if (!SIGNUP_ACTION_URL || signupHiddenUntil() > Date.now()) signupStrip.classList.add('hide');
         $('signupClose').addEventListener('click', () => { sndClick(); signupStrip.classList.add('hide'); hideSignupFor(SIGNUP_HIDE_DAYS); });
-        $('signupShow').addEventListener('click', e => {
+        if ($('signupShow')) $('signupShow').addEventListener('click', e => {
             e.preventDefault(); if (!SIGNUP_ACTION_URL) return;
             hideSignupFor(0); signupStrip.classList.remove('hide'); signupStrip.classList.add('open'); $('helpModal').classList.remove('show');
             window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('signupEmail').focus(), 300);
